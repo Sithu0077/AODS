@@ -1,115 +1,47 @@
-# AODS
-A machine learning project demonstrating best practices using Scikit-learn Pipelines, Ridge Regression (L2 regularization), and 5-fold cross-validation. Features proper scaling, data leakage prevention, and robust model evaluation on the built-in Diabetes dataset.
+# Ridge Regression | Reproducible ML Pipeline
 
-🧠 Machine Learning Pipeline Optimization using Ridge Regression
-📌 Overview
+A scikit-learn learning project demonstrating regularized regression and leakage-aware evaluation on the built-in Diabetes dataset.
 
-This project demonstrates a professional machine learning workflow using Scikit-learn Pipeline, Ridge Regression (L2 Regularization), and 5-Fold Cross-Validation on the built-in Diabetes dataset.
+## Workflow
 
-The goal is to showcase best practices in model development, including:
+```mermaid
+flowchart LR
+ A[Diabetes dataset] --> B[5-fold cross-validation]
+ B --> C[StandardScaler]
+ C --> D[Ridge regression]
+ D --> E[R² evaluation]
+```
 
-Proper feature scaling
+Scaling and regression are combined in a scikit-learn Pipeline so preprocessing is fitted separately within each training fold.
 
-Regularization to prevent overfitting
+## Technical details
 
-Cross-validation for robust performance evaluation
+| Component | Configuration documented in the project |
+|---|---|
+| Dataset | sklearn.datasets.load_diabetes |
+| Preprocessing | StandardScaler |
+| Estimator | Ridge, alpha=1.0 |
+| Evaluation | Five-fold cross-validation |
+| Metric | R² |
 
-Prevention of data leakage using pipelines
+## Getting started
 
-🚀 Key Features
+```bash
+git clone https://github.com/Sithu0077/AODS.git
+cd AODS
+pip install numpy scikit-learn
+```
 
-✅ End-to-end ML pipeline using Pipeline
+Run the Python script containing the pipeline. The entry-point filename has not been verified.
 
-✅ Feature scaling with StandardScaler
+## Engineering concepts
 
-✅ Ridge Regression (L2 regularization)
+- L2 regularization and the bias–variance tradeoff
+- Leakage-aware preprocessing
+- Cross-validation and reproducible evaluation
 
-✅ 5-Fold Cross-Validation
+## Results and future work
 
-✅ R² performance evaluation
+The workflow reports fold-level and mean R². No numerical result is claimed without a verified run. Future work includes baseline comparisons, hyperparameter search and nested cross-validation. This is an educational regression example, not a clinical decision tool.
 
-✅ Clean and reproducible workflow
-
-✅ No internet dependency (uses built-in dataset)
-
-🛠 Technologies Used
-
-Python
-
-NumPy
-
-Scikit-learn
-
-⚙️ How It Works
-1️⃣ Data Loading
-
-The built-in Diabetes dataset is loaded using load_diabetes().
-
-2️⃣ Pipeline Construction
-
-A Scikit-learn Pipeline ensures:
-
-Standardization is applied correctly
-
-No data leakage during cross-validation
-
-Clean, modular workflow
-
-Pipeline steps:
-
-StandardScaler() – Feature normalization
-
-Ridge(alpha=1.0) – Regularized linear regression
-
-3️⃣ Cross-Validation
-
-The model is evaluated using 5-fold cross-validation with R² scoring to ensure reliable generalization performance.
-
-📊 Output
-
-Individual fold R² scores
-
-Average cross-validation score
-
-Clear interpretation of results
-
-🎯 Why This Project Matters
-
-This project highlights three essential ML engineering principles:
-
-Scaling stabilizes optimization
-
-Regularization controls model complexity
-
-Cross-validation ensures generalization
-
-It reflects real-world best practices used in production ML systems.
-
-🧩 Concepts Demonstrated
-
-Bias-Variance Tradeoff
-
-L2 Regularization
-
-Model Generalization
-
-Data Leakage Prevention
-
-Cross-Validation Techniques
-
-▶️ How to Run
-
-pip install scikit-learn numpy
-
-python your_script_name.py
-
-
-📈 Future Improvements
-
-Hyperparameter tuning using GridSearchCV
-
-Comparison with Lasso Regression
-
-Validation curve visualization
-
-Nested cross-validation
+[Author profile](https://github.com/Sithu0077)
